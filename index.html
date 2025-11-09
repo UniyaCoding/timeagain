@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Server Script - KillPlayerEvent</title>
+  <style>
+    body {
+      font-family: Consolas, monospace;
+      background-color: #1e1e1e;
+      color: #d4d4d4;
+      padding: 20px;
+    }
+    pre {
+      background-color: #252526;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    code {
+      color: #9cdcfe;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Roblox Server Script – Kill Player Event</h2>
+  <pre><code>
+-- Server Script (taruh di ServerScriptService)
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+-- pastikan RemoteEvent sudah ada di ReplicatedStorage
+local killEvent = ReplicatedStorage:FindFirstChild("KillPlayerEvent")
+if not killEvent then
+	killEvent = Instance.new("RemoteEvent")
+	killEvent.Name = "KillPlayerEvent"
+	killEvent.Parent = ReplicatedStorage
+end
+
+-- saat client minta dibunuh, server lakukan
+killEvent.OnServerEvent:Connect(function(player)
+	if not player then return end
+	local character = player.Character
+	if character then
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		if humanoid then
+			humanoid.Health = 0
+		end
+	end
+end)
+  </code></pre>
+
+</body>
+</html>
